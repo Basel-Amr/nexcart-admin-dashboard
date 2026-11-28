@@ -2,12 +2,12 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { getProducts, searchProducts, deleteProduct } from "../api/products";
-import LoadingPage from "./LoadingPage";
 
 import ProductStats from "../components/products/ProductStats";
 import ProductToolbar from "../components/products/ProductToolbar";
 import ProductGrid from "../components/products/ProductGrid";
 import ProductPagination from "../components/products/ProductPagination";
+import ProductsSkeleton from "../components/common/skeletons/ProductsSkeleton";
 
 import {
   extractProducts,
@@ -250,7 +250,7 @@ function Products() {
 
   // Loading state
   if (loading && products.length === 0) {
-    return <LoadingPage />;
+    return <ProductsSkeleton />;
   }
 
   return (
@@ -350,12 +350,7 @@ function Products() {
 
       {/* Product Grid */}
       {loading ? (
-        <div className="flex min-h-64 items-center justify-center rounded-2xl border border-(--nc-border-color) bg-(--nc-surface)">
-          <div className="flex items-center gap-3 text-sm text-(--nc-text-secondary)">
-            <i className="fa-solid fa-circle-notch animate-spin text-(--nc-primary)" />
-            Updating products...
-          </div>
-        </div>
+        <ProductsSkeleton gridOnly />
       ) : (
         <>
           <ProductGrid products={products} onDelete={handleDeleteProduct} />

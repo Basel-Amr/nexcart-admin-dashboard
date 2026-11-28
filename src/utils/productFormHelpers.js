@@ -53,6 +53,37 @@ export function getProductFormValues(product = {}) {
   };
 }
 
+/**
+ * Returns existing product images with their URL and Cloudinary public_id.
+ */
+export function getProductImages(product) {
+  const rawImages = product?.images ?? product?.image ?? [];
+  const imageList = Array.isArray(rawImages) ? rawImages : [rawImages];
+
+  return imageList
+    .map((image) => {
+      if (typeof image === "string") {
+        return {
+          url: image,
+          public_id: null,
+        };
+      }
+
+      return {
+        url: image?.url ?? image?.secure_url ?? image?.path ?? "",
+        public_id: image?.public_id ?? null,
+      };
+    })
+    .filter((image) => image.url);
+}
+
+/**
+ * Kept for components that only need image URLs.
+ */
+export function getProductImageUrls(product) {
+  return getProductImages(product).map((image) => image.url);
+}
+
 export function validateProductForm(form, images, existingImages = []) {
   const errors = {};
 
@@ -98,14 +129,21 @@ export function validateProductForm(form, images, existingImages = []) {
     errors.stock = "Enter a valid whole number of 0 or more.";
   }
 
-  if (images.length === 0 && existingImages.length === 0) {
+  if (images.length + existingImages.length === 0) {
     errors.images = "Please upload at least one product image.";
+  }
+
+  if (images.length + existingImages.length > MAX_PRODUCT_IMAGES) {
+    errors.images = `A maximum of ${MAX_PRODUCT_IMAGES} product images is allowed.`;
   }
 
   return errors;
 }
 
-export function buildProductFormData(form, images) {
+/**
+ * Builds the multipart/form-data body expected by the products API.
+ */
+export function buildProductFormData(form, images = [], deletedImages = []) {
   const payload = new FormData();
 
   payload.append("name", form.name.trim());
@@ -133,33 +171,26 @@ export function buildProductFormData(form, images) {
     payload.append("brand", form.brand.trim());
   }
 
-  if (form.tags.trim()) {
-    payload.append(
-      "tags",
-      form.tags
-        .split(",")
-        .map((tag) => tag.trim())
-        .filter(Boolean)
-        .join(","),
-    );
-  }
+  // Send tags as repeated multipart fields.
+  // This requires the backend to parse repeated fields as an array.
+  const tags = String(form.tags || "")
+    .split(",")
+    .map((tag) => tag.trim())
+    .filter(Boolean);
 
+  tags.forEach((tag) => {
+    payload.append("tags", tag);
+  });
+
+  // New images to upload.
   images.forEach((image) => {
     payload.append("images", image);
   });
 
+  // Existing Cloudinary images to delete.
+  if (deletedImages.length > 0) {
+    payload.append("deletedImages", JSON.stringify(deletedImages));
+  }
+
   return payload;
-}
-
-export function getProductImageUrls(product) {
-  const rawImages = product?.images ?? product?.image ?? [];
-
-  const imageList = Array.isArray(rawImages) ? rawImages : [rawImages];
-
-  return imageList
-    .map((image) => {
-      if (typeof image === "string") return image;
-      return image?.url ?? image?.secure_url ?? image?.path ?? "";
-    })
-    .filter(Boolean);
 }

@@ -1,100 +1,248 @@
-/* =========================================
-   NEXCART - GLOBAL THEME CONFIGURATION
-========================================= */
+
+/* =========================================================
+   NEXCART — OBSIDIAN GOLD
+   Luxury Black + Champagne Gold
+   Light Mode + Dark Mode
+   Premium SaaS Design System
+========================================================= */
+
+/* =========================================================
+   01. BRAND FOUNDATION
+========================================================= */
 
 :root {
-  /* Brand colors */
-  --nc-primary: #00b8db;
-  --nc-primary-hover: #0092b8;
-  --nc-primary-soft: #e0f8fc;
+  /* Brand Colors */
+  --nc-primary: #C6A75E;
+  --nc-primary-hover: #B18F45;
+  --nc-primary-soft: #F5EBD1;
+  --nc-primary-light: #E7D19A;
+  --nc-primary-dark: #8F7135;
 
-  /* Main light theme */
-  --nc-page: #f8fafc;
-  --nc-card: #f7fcff;
-  --nc-border: #e2e8f0;
-  --nc-text: #0f172b;
-  --nc-text-muted: #585c63;
+  /* Champagne Gold Palette */
+  --nc-gold: #D4AF70;
+  --nc-gold-light: #F2D9A0;
+  --nc-gold-dark: #A78342;
+  --nc-gold-muted: #BCA477;
 
-  /* Dark theme */
-  --nc-dark-navbar: #0f1729;
-  --nc-dark-card: #1a2338;
-  --nc-dark-border: #2a3550;
-  --nc-dark-muted: #8b95a8;
-  --nc-dark-page: #0b1120;
+  /* Gold Effects */
+  --nc-gold-rgb: 212 175 112;
+  --nc-gold-glow: 0 0 24px rgb(212 175 112 / 14%);
+  --nc-gold-glow-strong: 0 0 28px rgb(212 175 112 / 25%);
 
-  /* Status colors */
-  --nc-success: #00c950;
-  --nc-pending: #f0b100;
-  --nc-error: #fb2c36;
+  /* Status Colors */
+  --nc-success: #10B981;
+  --nc-success-soft: #D1FAE5;
+
+  --nc-pending: #D69E36;
+  --nc-pending-soft: #FEF3C7;
+
+  --nc-error: #EF4444;
+  --nc-error-soft: #FEE2E2;
+
+  --nc-info: #3B82F6;
+  --nc-info-soft: #DBEAFE;
 
   /* Typography */
   --nc-font: "Roboto", sans-serif;
 
-  /* Border radius */
+  /* Radius */
   --nc-radius-sm: 6px;
   --nc-radius-md: 10px;
   --nc-radius-lg: 16px;
   --nc-radius-xl: 24px;
 
-  /* Shadows */
-  --nc-shadow-card: 0 8px 30px rgb(15 23 43 / 8%);
-  --nc-shadow-hover: 0 14px 36px rgb(15 23 43 / 14%);
-
   /* Transitions */
   --nc-transition: 200ms ease;
+  --nc-transition-slow: 350ms ease;
+
+  /* Layout */
+  --nc-sidebar-width: 260px;
+  --nc-navbar-height: 84px;
 }
 
-/* =========================================
-   GLOBAL THEME SYSTEM
-========================================= */
+/* =========================================================
+   02. LIGHT THEME
+========================================================= */
 
-/* Light theme - Default */
 :root,
 [data-theme="light"] {
   color-scheme: light;
 
-  --nc-page-bg: var(--nc-page);
-  --nc-surface: var(--nc-card);
-  --nc-border-color: var(--nc-border);
-  --nc-text-primary: var(--nc-text);
-  --nc-text-secondary: var(--nc-text-muted);
-  --nc-navbar-bg: #ffffff;
-  --nc-hover-bg: #f1f5f9;
+  /* Main Background */
+  --nc-page: #F7F5F0;
 
-  --nc-input-bg: #ffffff;
-  --nc-input-text: var(--nc-text);
-  --nc-input-placeholder: #94a3b8;
+  --nc-page-bg:
+    radial-gradient(
+      circle at 8% 0%,
+      rgb(198 167 94 / 9%),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 95% 90%,
+      rgb(198 167 94 / 5%),
+      transparent 30%
+    ),
+    #F7F5F0;
+
+  /* Surfaces */
+  --nc-card: #FFFFFF;
+  --nc-surface: #FFFFFF;
+  --nc-surface-secondary: #FBFAF7;
+  --nc-surface-elevated: #FFFFFF;
+
+  /* Navigation */
+  --nc-navbar-bg: rgb(255 255 255 / 92%);
+  --nc-sidebar-bg: #FFFFFF;
+  --nc-sidebar-active-bg: #F8F2E5;
+
+  /* Borders */
+  --nc-border: #EAE5D9;
+  --nc-border-color: #EAE5D9;
+  --nc-border-strong: #D9CBAA;
+  --nc-border-gold: rgb(198 167 94 / 35%);
+
+  /* Text */
+  --nc-text: #25231F;
+  --nc-text-primary: #25231F;
+  --nc-text-secondary: #77736A;
+  --nc-text-muted: #99948A;
+  --nc-text-inverse: #FFFFFF;
+
+  /* Hover */
+  --nc-hover-bg: #F5F1E8;
+  --nc-hover-border: #D4BD87;
+
+  /* Inputs */
+  --nc-input-bg: #FFFFFF;
+  --nc-input-text: #25231F;
+  --nc-input-placeholder: #A39D91;
+  --nc-input-border: #E5DFD2;
+  --nc-input-focus: #C6A75E;
+
+  /* Tables */
+  --nc-table-header: #F8F6F1;
+  --nc-table-row: #FFFFFF;
+  --nc-table-row-hover: #FAF7F0;
+  --nc-table-border: #ECE7DD;
+
+  /* Shadows */
+  --nc-shadow-card:
+    0 4px 20px rgb(41 34 20 / 4%),
+    0 1px 3px rgb(41 34 20 / 3%);
+
+  --nc-shadow-hover:
+    0 12px 30px rgb(41 34 20 / 8%),
+    0 0 0 1px rgb(198 167 94 / 12%);
+
+  --nc-shadow-navbar:
+    0 2px 16px rgb(41 34 20 / 4%);
+
+  --nc-shadow-gold:
+    0 4px 18px rgb(198 167 94 / 18%);
+
+  /* Status Backgrounds */
+  --nc-success-bg: #EAF8F1;
+  --nc-pending-bg: #FFF7E5;
+  --nc-error-bg: #FEF0F0;
+  --nc-info-bg: #EFF6FF;
 }
 
-/* Dark theme */
+/* =========================================================
+   03. DARK THEME
+========================================================= */
+
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --nc-page-bg: var(--nc-dark-page);
-  --nc-surface: var(--nc-dark-card);
-  --nc-border-color: var(--nc-dark-border);
-  --nc-text-primary: #f8fafc;
-  --nc-text-secondary: var(--nc-dark-muted);
-  --nc-navbar-bg: var(--nc-dark-navbar);
-  --nc-hover-bg: #253149;
+  /* Main Background */
+  --nc-page: #0B0B0D;
 
-  --nc-input-bg: var(--nc-dark-navbar);
-  --nc-input-text: #f8fafc;
-  --nc-input-placeholder: #8b95a8;
+  --nc-page-bg:
+    radial-gradient(
+      ellipse at 12% 0%,
+      rgb(212 175 112 / 9%),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 95% 80%,
+      rgb(212 175 112 / 4%),
+      transparent 32%
+    ),
+    #0B0B0D;
+
+  /* Surfaces */
+  --nc-card: #171719;
+  --nc-surface: #171719;
+  --nc-surface-secondary: #1C1C1E;
+  --nc-surface-elevated: #222224;
+
+  /* Navigation */
+  --nc-navbar-bg: rgb(17 17 19 / 94%);
+  --nc-sidebar-bg: #111113;
+  --nc-sidebar-active-bg: rgb(212 175 112 / 12%);
+
+  /* Borders */
+  --nc-border: #2B2925;
+  --nc-border-color: #2B2925;
+  --nc-border-strong: #49402F;
+  --nc-border-gold: rgb(212 175 112 / 25%);
+
+  /* Text */
+  --nc-text: #F5F2EA;
+  --nc-text-primary: #F5F2EA;
+  --nc-text-secondary: #AAA69D;
+  --nc-text-muted: #77736B;
+  --nc-text-inverse: #171719;
+
+  /* Hover */
+  --nc-hover-bg: #25231F;
+  --nc-hover-border: #8F7135;
+
+  /* Inputs */
+  --nc-input-bg: #111113;
+  --nc-input-text: #F5F2EA;
+  --nc-input-placeholder: #77736B;
+  --nc-input-border: #35322C;
+  --nc-input-focus: #D4AF70;
+
+  /* Tables */
+  --nc-table-header: #1C1C1E;
+  --nc-table-row: #171719;
+  --nc-table-row-hover: #22211E;
+  --nc-table-border: #2B2925;
+
+  /* Shadows */
+  --nc-shadow-card:
+    0 6px 24px rgb(0 0 0 / 20%),
+    0 1px 3px rgb(0 0 0 / 15%);
+
+  --nc-shadow-hover:
+    0 12px 32px rgb(0 0 0 / 30%),
+    0 0 0 1px rgb(212 175 112 / 12%);
+
+  --nc-shadow-navbar:
+    0 4px 20px rgb(0 0 0 / 25%);
+
+  --nc-shadow-gold:
+    0 4px 22px rgb(212 175 112 / 14%);
+
+  /* Status Backgrounds */
+  --nc-success-bg: rgb(16 185 129 / 12%);
+  --nc-pending-bg: rgb(214 158 54 / 12%);
+  --nc-error-bg: rgb(239 68 68 / 12%);
+  --nc-info-bg: rgb(59 130 246 / 12%);
 }
 
-/* =========================================
-   GLOBAL RESET
-========================================= */
+/* =========================================================
+   04. GLOBAL RESET
+========================================================= */
 
-/* Consistent box sizing */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* Global layout */
 html,
 body,
 #root {
@@ -104,7 +252,6 @@ body,
   margin: 0;
 }
 
-/* Global typography */
 html {
   font-family: var(--nc-font);
   scroll-behavior: smooth;
@@ -114,6 +261,7 @@ body {
   padding: 0;
   font-family: var(--nc-font);
   background: var(--nc-page-bg);
+  background-attachment: fixed;
   color: var(--nc-text-primary);
   -webkit-font-smoothing: antialiased;
 
@@ -122,55 +270,115 @@ body {
     color var(--nc-transition);
 }
 
-/* Root application */
 #root {
   max-width: none;
   text-align: left;
-  background: var(--nc-page-bg);
+  background: transparent;
   color: var(--nc-text-primary);
-
-  transition:
-    background-color var(--nc-transition),
-    color var(--nc-transition);
 }
 
-/* =========================================
-   SHARED COMPONENTS
-========================================= */
+/* Global Typography */
 
-/* Shared card */
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgb(212 175 112 / 30%);
+  color: var(--nc-text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--nc-primary);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   05. SHARED CARDS
+========================================================= */
+
 .nc-card {
   background: var(--nc-surface);
   border: 1px solid var(--nc-border-color);
   border-radius: var(--nc-radius-lg);
   box-shadow: var(--nc-shadow-card);
+
   transition:
-    background-color var(--nc-transition),
+    background var(--nc-transition),
     border-color var(--nc-transition),
-    box-shadow var(--nc-transition);
+    box-shadow var(--nc-transition),
+    transform var(--nc-transition);
 }
 
 .nc-card:hover {
   box-shadow: var(--nc-shadow-hover);
 }
 
-/* Primary button */
+/* Premium card */
+
+.nc-card-premium {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--nc-border-gold);
+  background: var(--nc-surface);
+}
+
+.nc-card-premium::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--nc-gold),
+    var(--nc-gold-light),
+    transparent
+  );
+
+  opacity: 0.8;
+}
+
+/* =========================================================
+   06. PRIMARY BUTTONS
+========================================================= */
+
 .nc-button-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
 
-  padding: 12px 18px;
+  min-height: 42px;
+  padding: 11px 18px;
 
-  border: 0;
+  border: 1px solid transparent;
   border-radius: var(--nc-radius-md);
 
-  background: var(--nc-primary);
-  color: var(--nc-dark-navbar);
+  background: linear-gradient(
+    135deg,
+    #E7CA86 0%,
+    #C6A75E 50%,
+    #A78342 100%
+  );
 
-  font: 500 14px var(--nc-font);
+  color: #17130B;
+
+  font: 600 14px var(--nc-font);
   cursor: pointer;
+
+  box-shadow:
+    0 4px 14px rgb(198 167 94 / 15%);
 
   transition:
     background var(--nc-transition),
@@ -179,18 +387,99 @@ body {
 }
 
 .nc-button-primary:hover {
-  background: var(--nc-primary-hover);
-  transform: translateY(-1px);
+  background: linear-gradient(
+    135deg,
+    #F2D9A0,
+    #D4AF70,
+    #B18F45
+  );
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 7px 20px rgb(198 167 94 / 25%);
 }
 
-/* Shared input */
+.nc-button-primary:active {
+  transform: translateY(0);
+}
+
+.nc-button-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Secondary Button */
+
+.nc-button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 11px 18px;
+
+  border: 1px solid var(--nc-border-color);
+  border-radius: var(--nc-radius-md);
+
+  background: var(--nc-surface);
+  color: var(--nc-text-primary);
+
+  font: 500 14px var(--nc-font);
+  cursor: pointer;
+
+  transition: all var(--nc-transition);
+}
+
+.nc-button-secondary:hover {
+  background: var(--nc-hover-bg);
+  border-color: var(--nc-border-strong);
+}
+
+/* Gold Outline Button */
+
+.nc-button-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 11px 18px;
+
+  border: 1px solid var(--nc-primary);
+  border-radius: var(--nc-radius-md);
+
+  background: transparent;
+  color: var(--nc-primary);
+
+  font: 500 14px var(--nc-font);
+  cursor: pointer;
+
+  transition: all var(--nc-transition);
+}
+
+.nc-button-outline:hover {
+  background: var(--nc-primary-soft);
+  box-shadow: var(--nc-shadow-gold);
+}
+
+[data-theme="dark"] .nc-button-outline:hover {
+  background: rgb(212 175 112 / 10%);
+}
+
+/* =========================================================
+   07. INPUTS & FORMS
+========================================================= */
+
 .nc-input {
   width: 100%;
   min-height: 44px;
 
   padding: 10px 12px;
 
-  border: 1px solid var(--nc-border-color);
+  border: 1px solid var(--nc-input-border);
   border-radius: var(--nc-radius-md);
 
   background: var(--nc-input-bg);
@@ -200,7 +489,7 @@ body {
   outline: none;
 
   transition:
-    background-color var(--nc-transition),
+    background var(--nc-transition),
     color var(--nc-transition),
     border-color var(--nc-transition),
     box-shadow var(--nc-transition);
@@ -210,19 +499,221 @@ body {
   color: var(--nc-input-placeholder);
 }
 
+.nc-input:hover {
+  border-color: var(--nc-border-strong);
+}
+
 .nc-input:focus {
   border-color: var(--nc-primary);
-  box-shadow: 0 0 0 3px rgb(0 184 219 / 15%);
+
+  box-shadow:
+    0 0 0 3px rgb(212 175 112 / 14%);
 }
 
-/* Muted text */
-.nc-muted {
+.nc-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Select */
+
+.nc-select {
+  width: 100%;
+  min-height: 44px;
+
+  padding: 10px 36px 10px 12px;
+
+  border: 1px solid var(--nc-input-border);
+  border-radius: var(--nc-radius-md);
+
+  background: var(--nc-input-bg);
+  color: var(--nc-input-text);
+
+  font: 400 14px var(--nc-font);
+  cursor: pointer;
+  outline: none;
+
+  transition: all var(--nc-transition);
+}
+
+.nc-select:focus {
+  border-color: var(--nc-primary);
+  box-shadow: 0 0 0 3px rgb(212 175 112 / 14%);
+}
+
+/* Textarea */
+
+.nc-textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 12px;
+
+  border: 1px solid var(--nc-input-border);
+  border-radius: var(--nc-radius-md);
+
+  background: var(--nc-input-bg);
+  color: var(--nc-input-text);
+
+  font: 400 14px var(--nc-font);
+  resize: vertical;
+  outline: none;
+
+  transition: all var(--nc-transition);
+}
+
+.nc-textarea:focus {
+  border-color: var(--nc-primary);
+  box-shadow: 0 0 0 3px rgb(212 175 112 / 14%);
+}
+
+/* =========================================================
+   08. SIDEBAR
+========================================================= */
+
+.nc-sidebar {
+  background: var(--nc-sidebar-bg);
+  border-right: 1px solid var(--nc-border-color);
+  transition: background var(--nc-transition);
+}
+
+.nc-sidebar-logo {
+  color: var(--nc-text-primary);
+}
+
+.nc-sidebar-logo span {
+  color: var(--nc-primary);
+}
+
+.nc-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 11px 14px;
+
+  border: 1px solid transparent;
+  border-radius: var(--nc-radius-md);
+
   color: var(--nc-text-secondary);
+  background: transparent;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: all var(--nc-transition);
 }
 
-/* =========================================
-   STATUS COLORS
-========================================= */
+.nc-sidebar-item:hover {
+  color: var(--nc-primary);
+  background: var(--nc-hover-bg);
+}
+
+.nc-sidebar-item.active,
+.nc-sidebar-item[aria-current="page"] {
+  color: var(--nc-primary);
+  background: var(--nc-sidebar-active-bg);
+  border-color: var(--nc-border-gold);
+  box-shadow: inset 3px 0 0 var(--nc-primary);
+}
+
+.nc-sidebar-item.active svg,
+.nc-sidebar-item[aria-current="page"] svg {
+  color: var(--nc-primary);
+}
+
+/* =========================================================
+   09. NAVBAR
+========================================================= */
+
+.nc-navbar {
+  background: var(--nc-navbar-bg);
+  border-bottom: 1px solid var(--nc-border-color);
+
+  box-shadow: var(--nc-shadow-navbar);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  transition:
+    background var(--nc-transition),
+    border-color var(--nc-transition);
+}
+
+.nc-navbar-icon {
+  color: var(--nc-text-secondary);
+  transition: color var(--nc-transition);
+}
+
+.nc-navbar-icon:hover {
+  color: var(--nc-primary);
+}
+
+/* =========================================================
+   10. TABLES
+========================================================= */
+
+.nc-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+
+  border: 1px solid var(--nc-border-color);
+  border-radius: var(--nc-radius-lg);
+
+  background: var(--nc-surface);
+}
+
+.nc-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  color: var(--nc-text-primary);
+}
+
+.nc-table thead {
+  background: var(--nc-table-header);
+}
+
+.nc-table th {
+  padding: 15px 16px;
+
+  color: var(--nc-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+
+  border-bottom: 1px solid var(--nc-table-border);
+  white-space: nowrap;
+}
+
+.nc-table td {
+  padding: 15px 16px;
+
+  color: var(--nc-text-primary);
+  font-size: 14px;
+
+  border-bottom: 1px solid var(--nc-table-border);
+}
+
+.nc-table tbody tr {
+  background: var(--nc-table-row);
+  transition: background var(--nc-transition);
+}
+
+.nc-table tbody tr:hover {
+  background: var(--nc-table-row-hover);
+}
+
+.nc-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================================
+   11. STATUS BADGES
+========================================================= */
 
 .nc-status-success {
   color: var(--nc-success);
@@ -236,18 +727,201 @@ body {
   color: var(--nc-error);
 }
 
-/* =========================================
-   GLOBAL TRANSITIONS
-========================================= */
-
-button,
-input,
-textarea,
-select {
-  font-family: inherit;
+.nc-status-info {
+  color: var(--nc-info);
 }
 
-::selection {
-  background: rgb(0 184 219 / 25%);
+/* Status backgrounds */
+
+.nc-badge-success {
+  color: var(--nc-success);
+  background: var(--nc-success-bg);
+}
+
+.nc-badge-pending {
+  color: var(--nc-pending);
+  background: var(--nc-pending-bg);
+}
+
+.nc-badge-error {
+  color: var(--nc-error);
+  background: var(--nc-error-bg);
+}
+
+.nc-badge-info {
+  color: var(--nc-info);
+  background: var(--nc-info-bg);
+}
+
+/* =========================================================
+   12. GOLD ACCENTS & EFFECTS
+========================================================= */
+
+/* Gold Text */
+
+.nc-text-gold {
+  color: var(--nc-primary);
+}
+
+/* Gold Border */
+
+.nc-border-gold {
+  border: 1px solid var(--nc-border-gold);
+}
+
+/* Gold Glow */
+
+.nc-gold-glow {
+  box-shadow: var(--nc-gold-glow);
+}
+
+.nc-gold-glow:hover {
+  box-shadow: var(--nc-gold-glow-strong);
+}
+
+/* Gold Gradient Text */
+
+.nc-gold-gradient-text {
+  background: linear-gradient(
+    110deg,
+    #A78342 0%,
+    #D4AF70 35%,
+    #F2D9A0 55%,
+    #B18F45 100%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Premium Gold Divider */
+
+.nc-gold-divider {
+  height: 1px;
+  border: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--nc-gold),
+    transparent
+  );
+}
+
+/* =========================================================
+   13. DROPDOWNS & POPOVERS
+========================================================= */
+
+.nc-dropdown {
+  background: var(--nc-surface-elevated);
+  border: 1px solid var(--nc-border-color);
+  border-radius: var(--nc-radius-md);
+
+  box-shadow: var(--nc-shadow-hover);
+
   color: var(--nc-text-primary);
+  overflow: hidden;
+}
+
+.nc-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 14px;
+
+  color: var(--nc-text-secondary);
+  cursor: pointer;
+
+  transition: all var(--nc-transition);
+}
+
+.nc-dropdown-item:hover {
+  background: var(--nc-hover-bg);
+  color: var(--nc-primary);
+}
+
+/* =========================================================
+   14. CHECKBOXES & CHECKED STATES
+========================================================= */
+
+.nc-checkbox {
+  accent-color: var(--nc-primary);
+  cursor: pointer;
+}
+
+.nc-checkbox:focus-visible {
+  outline: 2px solid var(--nc-primary);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   15. SCROLLBAR
+========================================================= */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--nc-border-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--nc-border-strong);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--nc-primary);
+}
+
+/* =========================================================
+   16. MUTED TEXT & UTILITIES
+========================================================= */
+
+.nc-muted {
+  color: var(--nc-text-secondary);
+}
+
+.nc-text-primary {
+  color: var(--nc-text-primary);
+}
+
+.nc-surface {
+  background: var(--nc-surface);
+}
+
+.nc-page {
+  background: var(--nc-page-bg);
+}
+
+.nc-hover:hover {
+  background: var(--nc-hover-bg);
+}
+
+.nc-transition {
+  transition: all var(--nc-transition);
+}
+
+/* =========================================================
+   17. ACCESSIBILITY & REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

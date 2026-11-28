@@ -1,8 +1,10 @@
-import React from "react";
-import { Routes, Route, Navigate, Outlet, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 
 // Layout
 import AdminLayout from "../components/layout/AdminLayout";
+
+// Authentication
+import ProtectedRoute from "../components/auth/ProtectedRoute";
 
 // Pages
 import Dashboard from "../pages/Dashboard";
@@ -18,24 +20,23 @@ import Settings from "../pages/Settings";
 import Login from "../pages/Login";
 import NotFound from "../pages/NotFound";
 import LoadingPage from "../pages/LoadingPage";
+import Wishlists from "../pages/Wishlists";
 
-// Check whether an admin is logged in
+// Check authentication for public route redirects.
 const isAuthenticated = () => {
-  return sessionStorage.getItem("nexcart-demo-auth") === "true";
+  const token = sessionStorage.getItem("nexcart-token");
+  const storedUser = sessionStorage.getItem("nexcart-auth-user");
+
+  try {
+    const user = storedUser ? JSON.parse(storedUser) : null;
+
+    return Boolean(token) && user?.role?.toLowerCase() === "admin";
+  } catch {
+    return false;
+  }
 };
 
-// Protect admin routes
-function ProtectedRoute() {
-  const location = useLocation();
-
-  if (!isAuthenticated()) {
-    return <Navigate to="/login" replace state={{ from: location }} />;
-  }
-
-  return <Outlet />;
-}
-
-// Handle the login page
+// Handle login page.
 function LoginRoute() {
   if (isAuthenticated()) {
     return <Navigate to="/dashboard" replace />;
@@ -55,31 +56,31 @@ function AppRoutes() {
         }
       />
 
-      {/* Public Route */}
+      {/* Public route */}
       <Route path="/login" element={<LoginRoute />} />
 
-      {/* Protected Routes */}
+      {/* Protected admin routes */}
       <Route element={<ProtectedRoute />}>
         <Route path="/loading" element={<LoadingPage />} />
 
-        {/* Admin Layout */}
+        {/* Admin layout */}
         <Route element={<AdminLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
 
-          {/* Store Management */}
+          {/* Store management */}
           <Route path="/customers" element={<Users />} />
+
           <Route path="/products" element={<Products />} />
           <Route path="/products/new" element={<AddProduct />} />
-
           <Route path="/products/:productId/edit" element={<EditProduct />} />
 
           <Route path="/orders" element={<Orders />} />
-
           <Route path="/orders/:orderId" element={<OrderDetails />} />
 
           <Route path="/carts" element={<Carts />} />
+          <Route path="/wishlists" element={<Wishlists />} />
 
-          {/* Insights & Preferences */}
+          {/* Insights and preferences */}
           <Route path="/analytics" element={<Analytics />} />
           <Route path="/settings" element={<Settings />} />
         </Route>

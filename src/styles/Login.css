@@ -1,167 +1,901 @@
 /* =========================================
-   NEXCART LOGIN PAGE
+   NEXCART — PREMIUM LOGIN PAGE
+   Dark / Light theme support
+========================================= */
+
+/* =========================================
+   1. THEME VARIABLES
 ========================================= */
 
 .nc-login-page {
+  --login-bg: #090909;
+  --login-panel: #111111;
+  --login-card: #141414;
+  --login-input-bg: #191919;
+  --login-input-border: #353535;
+
+  --login-text: #f5f5f5;
+  --login-heading: #ffffff;
+  --login-muted: #a1a1aa;
+  --login-subtle: #77736c;
+  --login-divider: #303030;
+
+  --login-feature-bg: rgba(255, 255, 255, 0.025);
+  --login-feature-hover: rgba(212, 175, 106, 0.055);
+
+  --login-shadow: rgba(0, 0, 0, 0.45);
+  --login-gold: var(--nc-primary, #d4af6a);
+  --login-gold-light: var(--nc-primary-light, #f2d27a);
+
   isolation: isolate;
+  color: var(--login-text);
+  color-scheme: dark;
+
   background:
     radial-gradient(
-      circle at 12% 18%,
-      rgba(0, 184, 219, 0.12),
-      transparent 32%
+      ellipse at 12% 10%,
+      rgba(212, 175, 106, 0.105),
+      transparent 36%
     ),
     radial-gradient(
-      circle at 88% 82%,
-      rgba(0, 184, 219, 0.09),
-      transparent 30%
+      ellipse at 92% 90%,
+      rgba(212, 175, 106, 0.075),
+      transparent 34%
     ),
-    var(--nc-dark-page);
+    var(--login-bg);
 }
 
-/* Decorative background glow */
+/* Light theme */
+
+html[data-theme="light"] .nc-login-page {
+  --login-bg: #f5f1e8;
+  --login-panel: #fffcf5;
+  --login-card: #ffffff;
+  --login-input-bg: #f8f5ed;
+  --login-input-border: #e4dac7;
+
+  --login-text: #302b24;
+  --login-heading: #26221c;
+  --login-muted: #817766;
+  --login-subtle: #938875;
+  --login-divider: #e8dfce;
+
+  --login-feature-bg: rgba(48, 43, 36, 0.035);
+  --login-feature-hover: rgba(212, 175, 106, 0.12);
+
+  --login-shadow: rgba(80, 62, 30, 0.12);
+
+  color-scheme: light;
+
+  background:
+    radial-gradient(
+      ellipse at 12% 10%,
+      rgba(212, 175, 106, 0.18),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 92% 90%,
+      rgba(212, 175, 106, 0.12),
+      transparent 35%
+    ),
+    var(--login-bg);
+}
+
+/* =========================================
+   2. BACKGROUND DECORATION
+========================================= */
+
+.nc-login-grid {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+
+  background-image:
+    linear-gradient(rgba(212, 175, 106, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 175, 106, 0.045) 1px, transparent 1px);
+
+  background-size: 58px 58px;
+
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
 
 .nc-login-glow {
   position: absolute;
   z-index: -1;
-  width: 420px;
-  height: 420px;
+
+  width: 430px;
+  height: 430px;
+
   border-radius: 50%;
-  background: rgba(0, 184, 219, 0.08);
-  filter: blur(100px);
+  background: rgba(212, 175, 106, 0.075);
+
+  filter: blur(110px);
   pointer-events: none;
+
+  animation: nc-glow-drift 12s ease-in-out infinite alternate;
 }
 
 .nc-login-glow-one {
-  top: -180px;
-  left: -130px;
+  top: -220px;
+  left: -170px;
 }
 
 .nc-login-glow-two {
-  right: -150px;
-  bottom: -190px;
+  right: -190px;
+  bottom: -230px;
+  animation-delay: -5s;
 }
 
-/* Main card */
+@keyframes nc-glow-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(25px, 20px, 0);
+  }
+}
+
+/* Light background grid */
+
+html[data-theme="light"] .nc-login-grid {
+  opacity: 0.35;
+
+  background-image:
+    linear-gradient(rgba(184, 138, 59, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184, 138, 59, 0.06) 1px, transparent 1px);
+}
+
+/* =========================================
+   3. MAIN LOGIN CARD
+========================================= */
 
 .nc-login-card {
-  min-height: 760px;
-  background: var(--nc-dark-card);
-  border-color: rgba(139, 149, 168, 0.18);
+  min-height: 740px;
+
+  background: linear-gradient(145deg, #111111 0%, #0c0c0c 55%, #101010 100%);
+
+  border: 1px solid rgba(212, 175, 106, 0.15);
+
   box-shadow:
-    0 30px 90px rgba(0, 0, 0, 0.42),
-    0 0 50px rgba(0, 184, 219, 0.045);
-  animation: nc-login-appear 0.7s ease both;
+    0 35px 100px rgba(0, 0, 0, 0.55),
+    0 0 70px rgba(212, 175, 106, 0.035);
+
+  animation: nc-login-appear 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-/* Vertical divider between panels */
+html[data-theme="light"] .nc-login-card {
+  background: var(--login-card);
+  border-color: rgba(184, 138, 59, 0.25);
+
+  box-shadow:
+    0 25px 75px rgba(80, 62, 30, 0.1),
+    0 0 45px rgba(212, 175, 106, 0.07);
+}
+
+/* =========================================
+   4. PANEL DIVIDER
+========================================= */
 
 .nc-login-panel-divider {
   position: relative;
   width: 1px;
+
   background: linear-gradient(
     to bottom,
     transparent 3%,
-    rgba(0, 184, 219, 0.15) 15%,
-    rgba(0, 184, 219, 0.65) 50%,
-    rgba(0, 184, 219, 0.15) 85%,
+    rgba(212, 175, 106, 0.12) 15%,
+    rgba(212, 175, 106, 0.48) 50%,
+    rgba(212, 175, 106, 0.12) 85%,
     transparent 97%
   );
 }
-
-/* Soft glow around the divider */
 
 .nc-login-panel-divider::after {
   position: absolute;
   top: 50%;
   left: 50%;
+
   width: 3px;
   height: 150px;
+
   content: "";
   transform: translate(-50%, -50%);
-  background: var(--nc-primary);
-  opacity: 0.28;
-  filter: blur(8px);
+
   border-radius: 999px;
+  background: var(--login-gold);
+
+  opacity: 0.22;
+  filter: blur(9px);
 }
 
-/* Left brand panel */
+/* =========================================
+   5. LEFT BRAND PANEL
+========================================= */
 
 .nc-login-left-panel {
   position: relative;
-  overflow: hidden;
+
   background:
     radial-gradient(
-      ellipse at 10% 10%,
-      rgba(0, 184, 219, 0.12),
-      transparent 45%
+      ellipse at 5% 5%,
+      rgba(212, 175, 106, 0.105),
+      transparent 42%
     ),
-    linear-gradient(145deg, #17243b 0%, var(--nc-dark-card) 55%, #111b30 100%);
+    radial-gradient(
+      ellipse at 95% 90%,
+      rgba(212, 175, 106, 0.045),
+      transparent 40%
+    ),
+    linear-gradient(145deg, #151515 0%, #0c0c0c 58%, #12110e 100%);
 }
 
-/* Right form panel */
+html[data-theme="light"] .nc-login-left-panel {
+  background:
+    radial-gradient(
+      ellipse at 5% 5%,
+      rgba(212, 175, 106, 0.16),
+      transparent 45%
+    ),
+    linear-gradient(145deg, #fffdf7 0%, #f7f2e7 58%, #f1eadb 100%);
+}
+
+/* Decorative orbs */
+
+.nc-brand-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+.nc-brand-orb-one {
+  top: 12%;
+  right: -100px;
+
+  width: 260px;
+  height: 260px;
+
+  border: 1px solid rgba(212, 175, 106, 0.09);
+
+  box-shadow:
+    0 0 50px rgba(212, 175, 106, 0.025),
+    inset 0 0 50px rgba(212, 175, 106, 0.025);
+}
+
+.nc-brand-orb-two {
+  right: -50px;
+  bottom: 15%;
+
+  width: 150px;
+  height: 150px;
+
+  border: 1px solid rgba(212, 175, 106, 0.08);
+}
+
+.nc-brand-decoration {
+  position: absolute;
+  right: 8%;
+  bottom: 24%;
+
+  width: 180px;
+  height: 1px;
+
+  transform: rotate(-42deg);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 175, 106, 0.18),
+    transparent
+  );
+}
+
+/* =========================================
+   6. BRAND LOGO
+========================================= */
+
+.nc-brand-logo-frame,
+.nc-form-brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(212, 175, 106, 0.17);
+
+  background: linear-gradient(
+    145deg,
+    rgba(212, 175, 106, 0.09),
+    rgba(212, 175, 106, 0.015)
+  );
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.nc-brand-logo-frame {
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  border-radius: 23px;
+}
+
+.nc-form-brand-mark {
+  width: 76px;
+  height: 76px;
+  border-radius: 22px;
+}
+
+.nc-brand-logo-frame:hover {
+  transform: translateY(-3px);
+  border-color: rgba(212, 175, 106, 0.42);
+
+  box-shadow: 0 12px 35px rgba(212, 175, 106, 0.1);
+}
+
+html[data-theme="light"] .nc-brand-logo-frame,
+html[data-theme="light"] .nc-form-brand-mark {
+  border-color: rgba(184, 138, 59, 0.25);
+
+  background: linear-gradient(
+    145deg,
+    rgba(212, 175, 106, 0.17),
+    rgba(212, 175, 106, 0.055)
+  );
+
+  box-shadow: 0 10px 28px rgba(80, 62, 30, 0.08);
+}
+
+/* =========================================
+   7. BRAND TYPOGRAPHY
+========================================= */
+
+.nc-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--login-gold);
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+}
+
+.nc-eyebrow-line {
+  width: 22px;
+  height: 1px;
+
+  background: var(--login-gold);
+  opacity: 0.75;
+}
+
+.nc-gold-heading {
+  background: linear-gradient(100deg, #f2d27a 0%, #d4af6a 45%, #b88a3b 100%);
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html[data-theme="light"] .nc-gold-heading {
+  background: linear-gradient(100deg, #b88a3b 0%, #a77a2e 55%, #806027 100%);
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nc-brand-divider {
+  width: 66px;
+  height: 3px;
+
+  border-radius: 999px;
+
+  background: linear-gradient(
+    90deg,
+    #f2d27a,
+    #d4af6a,
+    rgba(212, 175, 106, 0.15)
+  );
+
+  box-shadow: 0 0 16px rgba(212, 175, 106, 0.2);
+}
+
+/* =========================================
+   8. FEATURE CARDS
+========================================= */
+
+.nc-login-feature {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  gap: 12px;
+
+  padding: 13px;
+
+  border: 1px solid transparent;
+  border-radius: 14px;
+
+  background: var(--login-feature-bg);
+
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease,
+    background 250ms ease;
+}
+
+.nc-login-feature:hover {
+  transform: translateY(-2px);
+
+  border-color: rgba(212, 175, 106, 0.2);
+  background: var(--login-feature-hover);
+}
+
+.nc-login-feature-icon {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(212, 175, 106, 0.16);
+  border-radius: 11px;
+
+  background: rgba(212, 175, 106, 0.075);
+  color: var(--login-gold);
+
+  transition:
+    background 250ms ease,
+    transform 250ms ease;
+}
+
+.nc-login-feature:hover .nc-login-feature-icon {
+  transform: scale(1.06);
+  background: rgba(212, 175, 106, 0.14);
+}
+
+/* Light feature card text */
+
+html[data-theme="light"] .nc-login-feature h3 {
+  color: #302b24;
+}
+
+html[data-theme="light"] .nc-login-feature p {
+  color: #817766;
+}
+
+/* =========================================
+   9. BRAND FOOTER
+========================================= */
+
+.nc-live-indicator {
+  position: relative;
+
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: var(--login-gold);
+
+  box-shadow: 0 0 12px rgba(212, 175, 106, 0.55);
+}
+
+/* =========================================
+   10. RIGHT FORM PANEL
+========================================= */
 
 .nc-login-right-panel {
   position: relative;
+
   background:
     radial-gradient(
       ellipse at 90% 0%,
-      rgba(0, 184, 219, 0.045),
+      rgba(212, 175, 106, 0.045),
       transparent 38%
     ),
-    var(--nc-dark-card);
+    #101010;
 }
 
-/* Existing brand divider */
-
-.nc-brand-divider {
-  width: 64px;
-  height: 3px;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    var(--nc-primary),
-    rgba(0, 184, 219, 0.15)
-  );
-  box-shadow: 0 0 14px rgba(0, 184, 219, 0.35);
+html[data-theme="light"] .nc-login-right-panel {
+  background:
+    radial-gradient(
+      ellipse at 90% 0%,
+      rgba(212, 175, 106, 0.1),
+      transparent 40%
+    ),
+    var(--login-card);
 }
 
-/* Login inputs */
+/* =========================================
+   11. FORM LABELS
+========================================= */
+
+.nc-login-label {
+  display: block;
+  margin-bottom: 9px;
+
+  color: #e5e1d8;
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+html[data-theme="light"] .nc-login-label {
+  color: #494236;
+}
+
+/* =========================================
+   12. INPUT FIELDS
+========================================= */
 
 .nc-login-input-wrap {
-  min-height: 52px;
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  gap: 12px;
+
+  padding: 0 15px;
+
+  border: 1px solid var(--login-input-border);
+  border-radius: 12px;
+
+  background: var(--login-input-bg);
+
   transition:
     border-color 200ms ease,
     box-shadow 200ms ease,
     background 200ms ease;
 }
 
-.nc-login-input-wrap:focus-within {
-  border-color: var(--nc-primary);
-  box-shadow: 0 0 0 3px rgba(0, 184, 219, 0.09);
+.nc-login-input-wrap:hover {
+  border-color: #514936;
 }
 
-/* Submit button */
+.nc-login-input-wrap:focus-within {
+  border-color: var(--login-gold);
+
+  background: #1a1916;
+
+  box-shadow:
+    0 0 0 3px rgba(212, 175, 106, 0.09),
+    0 5px 18px rgba(0, 0, 0, 0.15);
+}
+
+.nc-login-input-wrap:has(input:disabled) {
+  opacity: 0.65;
+}
+
+/* Light inputs */
+
+html[data-theme="light"] .nc-login-input-wrap {
+  border-color: var(--login-input-border);
+  background: var(--login-input-bg);
+}
+
+html[data-theme="light"] .nc-login-input-wrap:hover {
+  border-color: #c7ad7b;
+}
+
+html[data-theme="light"] .nc-login-input-wrap:focus-within {
+  border-color: #b88a3b;
+  background: #fffdf8;
+
+  box-shadow: 0 0 0 3px rgba(212, 175, 106, 0.16);
+}
+
+/* Input icons */
+
+.nc-login-input-icon {
+  width: 17px;
+  flex-shrink: 0;
+
+  color: #8d877b;
+  font-size: 14px;
+
+  transition: color 200ms ease;
+}
+
+.nc-login-input-wrap:focus-within .nc-login-input-icon {
+  color: var(--login-gold);
+}
+
+/* Input */
+
+.nc-login-input {
+  width: 100%;
+  min-width: 0;
+
+  border: 0;
+  outline: 0;
+
+  background: transparent;
+
+  padding: 15px 0;
+
+  color: #f5f5f5;
+  font-size: 13px;
+  caret-color: var(--login-gold);
+}
+
+.nc-login-input::placeholder {
+  color: #77736c;
+  opacity: 1;
+}
+
+.nc-login-input:focus,
+.nc-login-input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+html[data-theme="light"] .nc-login-input {
+  color: #302b24;
+}
+
+html[data-theme="light"] .nc-login-input::placeholder {
+  color: #a49a88;
+}
+
+html[data-theme="light"] .nc-login-input-icon {
+  color: #918674;
+}
+
+html[data-theme="light"]
+  .nc-login-input-wrap:focus-within
+  .nc-login-input-icon {
+  color: #a77a2e;
+}
+
+/* =========================================
+   13. PASSWORD VISIBILITY
+========================================= */
+
+.nc-password-toggle {
+  display: flex;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+
+  color: #898377;
+
+  transition:
+    color 200ms ease,
+    background 200ms ease;
+}
+
+.nc-password-toggle:hover {
+  color: var(--login-gold);
+  background: rgba(212, 175, 106, 0.08);
+}
+
+html[data-theme="light"] .nc-password-toggle {
+  color: #918674;
+}
+
+html[data-theme="light"] .nc-password-toggle:hover {
+  color: #a77a2e;
+  background: rgba(212, 175, 106, 0.12);
+}
+
+/* =========================================
+   14. REMEMBER ME
+========================================= */
+
+.nc-login-checkbox {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+
+  cursor: pointer;
+  accent-color: var(--login-gold);
+}
+
+/* =========================================
+   15. ERROR MESSAGE
+========================================= */
+
+.nc-login-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 12px 14px;
+
+  border: 1px solid rgba(239, 68, 68, 0.24);
+  border-radius: 11px;
+
+  background: rgba(239, 68, 68, 0.07);
+  color: #fca5a5;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   16. SIGN IN BUTTON
+========================================= */
 
 .nc-login-submit {
   position: relative;
+
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
   overflow: hidden;
-  box-shadow: 0 7px 22px rgba(0, 184, 219, 0.16);
-}
 
-.nc-login-submit:hover {
-  box-shadow: 0 10px 28px rgba(0, 184, 219, 0.28);
-}
+  border: 1px solid rgba(242, 210, 122, 0.35);
+  border-radius: 12px;
 
-/* Google button */
+  background: linear-gradient(110deg, #e5c57d 0%, #d4af6a 45%, #bd9149 100%);
 
-.nc-google-button {
+  color: #211b10;
+  font-size: 13px;
+  font-weight: 800;
+
+  box-shadow: 0 8px 25px rgba(212, 175, 106, 0.12);
+
   transition:
-    border-color 200ms ease,
-    background 200ms ease,
-    transform 200ms ease;
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    filter 250ms ease;
 }
 
-/* Entrance animation */
+.nc-login-submit::before {
+  position: absolute;
+  top: 0;
+  left: -120%;
+
+  width: 70%;
+  height: 100%;
+
+  content: "";
+  transform: skewX(-20deg);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.24),
+    transparent
+  );
+
+  transition: left 600ms ease;
+}
+
+.nc-login-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+
+  box-shadow: 0 12px 32px rgba(212, 175, 106, 0.22);
+}
+
+.nc-login-submit:hover:not(:disabled)::before {
+  left: 150%;
+}
+
+.nc-login-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.nc-login-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* =========================================
+   17. SECURITY FOOTER
+========================================= */
+
+.nc-login-security {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  margin-top: 22px;
+
+  color: #898377;
+  font-size: 10px;
+  text-align: center;
+}
+
+.nc-login-security i {
+  color: var(--login-gold);
+  font-size: 11px;
+}
+
+html[data-theme="light"] .nc-login-security {
+  color: #817766;
+}
+
+/* =========================================
+   18. COPYRIGHT
+========================================= */
+
+.nc-login-copyright {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  color: #625d53;
+
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+html[data-theme="light"] .nc-login-copyright {
+  color: #938875;
+}
+
+/* =========================================
+   19. LIGHT THEME TEXT ADAPTATION
+========================================= */
+
+html[data-theme="light"] .nc-login-page .text-white {
+  color: var(--login-heading);
+}
+
+html[data-theme="light"] .nc-login-page .text-slate-200 {
+  color: #494236;
+}
+
+html[data-theme="light"] .nc-login-page .text-slate-400 {
+  color: var(--login-muted);
+}
+
+html[data-theme="light"] .nc-login-page .text-slate-500 {
+  color: #918674;
+}
+
+html[data-theme="light"] .nc-login-page .text-slate-600 {
+  color: #938875;
+}
+
+html[data-theme="light"] .nc-login-page .border-slate-800 {
+  border-color: var(--login-divider);
+}
+
+/* =========================================
+   20. FOCUS ACCESSIBILITY
+========================================= */
+
+.nc-login-page button:focus-visible,
+.nc-login-page input:focus-visible {
+  outline: 2px solid var(--login-gold);
+  outline-offset: 3px;
+}
+
+.nc-login-input:focus-visible {
+  outline: none !important;
+}
+
+/* =========================================
+   21. ANIMATIONS
+========================================= */
 
 @keyframes nc-login-appear {
   from {
@@ -175,31 +909,179 @@
   }
 }
 
-/* Responsive adjustments */
+/* =========================================
+   22. RESPONSIVE
+========================================= */
 
 @media (max-width: 1023px) {
   .nc-login-card {
     min-height: auto;
-    max-width: 620px;
+    max-width: 560px;
+  }
+
+  .nc-login-right-panel {
+    min-height: 700px;
+  }
+
+  .nc-login-copyright {
+    display: none;
   }
 }
 
 @media (max-width: 640px) {
   .nc-login-page {
+    align-items: flex-start;
     padding: 12px;
   }
 
   .nc-login-card {
-    border-radius: 20px;
+    border-radius: 22px;
   }
 
   .nc-login-right-panel {
-    padding: 28px 20px;
+    min-height: auto;
+    padding: 34px 21px;
+  }
+
+  .nc-form-brand-mark {
+    width: 66px;
+    height: 66px;
+    border-radius: 19px;
+  }
+
+  .nc-login-grid {
+    background-size: 42px 42px;
+  }
+
+  .nc-login-copyright {
+    display: none;
   }
 }
 
+/* =========================================
+   23. REDUCED MOTION
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
-  .nc-login-card {
-    animation: none;
+  .nc-login-page *,
+  .nc-login-page *::before,
+  .nc-login-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
+}
+
+/* =========================================
+   GOOGLE AUTHENTICATION BUTTON
+========================================= */
+
+.nc-login-method-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 26px 0 20px;
+}
+
+.nc-login-method-divider span {
+  height: 1px;
+  flex: 1;
+  background: var(--login-divider);
+}
+
+.nc-login-method-divider p {
+  color: var(--login-subtle);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+  white-space: nowrap;
+}
+
+.nc-google-login {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 66px;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+
+  border: 1px solid var(--login-input-border);
+  border-radius: 13px;
+
+  background: var(--login-input-bg);
+  color: var(--login-heading);
+
+  text-align: left;
+
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease,
+    background 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.nc-google-login:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: rgba(212, 175, 106, 0.65);
+  background: var(--login-feature-hover);
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.1),
+    0 0 0 3px rgba(212, 175, 106, 0.06);
+}
+
+.nc-google-login:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.nc-google-login:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.nc-google-icon {
+  display: flex;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--login-divider);
+  border-radius: 11px;
+
+  background: var(--login-card);
+}
+
+.nc-google-arrow {
+  color: var(--login-subtle);
+  font-size: 11px;
+
+  transition:
+    transform 250ms ease,
+    color 250ms ease;
+}
+
+.nc-google-login:hover .nc-google-arrow {
+  transform: translate(2px, -2px);
+  color: var(--login-gold);
+}
+
+/* Light theme */
+
+html[data-theme="light"] .nc-google-login {
+  border-color: #e5dccb;
+  background: #fffdf8;
+}
+
+html[data-theme="light"] .nc-google-login:hover:not(:disabled) {
+  border-color: #c7a45e;
+  background: #fffaf0;
+}
+
+html[data-theme="light"] .nc-google-icon {
+  border-color: #eee5d5;
+  background: #ffffff;
 }

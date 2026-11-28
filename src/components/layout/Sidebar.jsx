@@ -21,13 +21,13 @@ function Sidebar() {
           fixed left-4 top-4 z-[60]
           flex h-10 w-10 items-center justify-center
           rounded-xl
-          border border-[var(--nc-border-color)]
-          bg-[var(--nc-navbar-bg)]
-          text-[var(--nc-text-primary)]
+          border border-(--nc-border-color)
+          bg-(--nc-navbar-bg)
+          text-(--nc-text-primary)
           shadow-lg
           transition-all duration-200
-          hover:text-[var(--nc-primary)]
-          hover:border-[var(--nc-primary)]
+          hover:text-(--nc-primary)
+          hover:border-(--nc-primary)
           lg:hidden
         "
       >
@@ -55,8 +55,8 @@ function Sidebar() {
           flex h-dvh w-72 flex-col
           overflow-hidden
 
-          bg-[var(--nc-navbar-bg)]
-          text-[var(--nc-text-primary)]
+          bg-(--nc-navbar-bg)
+          text-(--nc-text-primary)
 
           border-r-0
           shadow-none

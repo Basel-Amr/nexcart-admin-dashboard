@@ -15,7 +15,7 @@ import {
   MAX_PRODUCT_IMAGES,
   buildProductFormData,
   getProductFormValues,
-  getProductImageUrls,
+  getProductImages,
   validateProductForm,
 } from "../../../utils/productFormHelpers";
 
@@ -32,10 +32,12 @@ function ProductForm({
   }));
 
   const [images, setImages] = useState([]);
+  const [existingImages, setExistingImages] = useState(() =>
+    getProductImages(product),
+  );
+  const [deletedImages, setDeletedImages] = useState([]);
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState("");
-
-  const existingImages = useMemo(() => getProductImageUrls(product), [product]);
 
   const imagePreviews = useMemo(
     () =>
@@ -48,17 +50,24 @@ function ProductForm({
 
   useEffect(() => {
     return () => {
-      imagePreviews.forEach((image) => URL.revokeObjectURL(image.preview));
+      imagePreviews.forEach((image) => {
+        URL.revokeObjectURL(image.preview);
+      });
     };
   }, [imagePreviews]);
 
+  // Initialize or reset the form when the product changes.
   useEffect(() => {
-    if (product) {
-      setForm({
-        ...EMPTY_PRODUCT_FORM,
-        ...getProductFormValues(product),
-      });
-    }
+    setForm({
+      ...EMPTY_PRODUCT_FORM,
+      ...(product ? getProductFormValues(product) : {}),
+    });
+
+    setImages([]);
+    setExistingImages(getProductImages(product));
+    setDeletedImages([]);
+    setErrors({});
+    setFormError("");
   }, [product]);
 
   const handleChange = (event) => {
@@ -84,6 +93,7 @@ function ProductForm({
     if (!selectedFiles.length) return;
 
     let message = "";
+
     const validFiles = selectedFiles.filter((file) => {
       if (!file.type.startsWith("image/")) {
         message = "Only image files are allowed.";
@@ -121,16 +131,53 @@ function ProductForm({
       return [...previous, ...uniqueFiles.slice(0, availableSlots)];
     });
 
-    setErrors((previous) => ({ ...previous, images: "" }));
+    setErrors((previous) => ({
+      ...previous,
+      images: "",
+    }));
+
     setFormError(message);
   };
 
+  // Remove a newly selected file (it has not been uploaded yet).
   const handleRemoveImage = (index) => {
     setImages((previous) => previous.filter((_, i) => i !== index));
   };
 
+  // Remove an existing image and remember its Cloudinary public_id.
+  const handleRemoveExistingImage = (index) => {
+    const imageToRemove = existingImages[index];
+
+    if (!imageToRemove) return;
+
+    if (!imageToRemove.public_id) {
+      setFormError(
+        "This saved image has no public ID, so it cannot be deleted through the API.",
+      );
+      return;
+    }
+
+    setDeletedImages((previous) =>
+      previous.includes(imageToRemove.public_id)
+        ? previous
+        : [...previous, imageToRemove.public_id],
+    );
+
+    setExistingImages((previous) => previous.filter((_, i) => i !== index));
+
+    setErrors((previous) => ({
+      ...previous,
+      images: "",
+    }));
+
+    setFormError("");
+  };
+
   const handleFormSubmit = async (event) => {
     event.preventDefault();
+
+    if (submitting) return;
+
     setFormError("");
 
     const nextErrors = validateProductForm(form, images, existingImages);
@@ -142,12 +189,13 @@ function ProductForm({
       return;
     }
 
-    const payload = buildProductFormData(form, images);
+    const payload = buildProductFormData(form, images, deletedImages);
 
     await onSubmit(payload);
   };
 
-  const previewImage = imagePreviews[0]?.preview || existingImages[0] || "";
+  const previewImage =
+    imagePreviews[0]?.preview || existingImages[0]?.url || "";
 
   return (
     <div className="min-h-screen space-y-6 bg-(--nc-page-bg) p-4 text-(--nc-text-primary) transition-colors duration-200 sm:p-6 lg:p-8">
@@ -179,6 +227,7 @@ function ProductForm({
               existingImages={existingImages}
               onAddImages={handleAddImages}
               onRemoveImage={handleRemoveImage}
+              onRemoveExistingImage={handleRemoveExistingImage}
               errors={errors}
             />
           </div>

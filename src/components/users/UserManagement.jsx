@@ -17,24 +17,24 @@ function UserManagement({
         sm:p-6 xl:flex-row xl:items-center xl:justify-between
         ${
           isDark
-            ? "border-[var(--nc-dark-border)] bg-[var(--nc-dark-card)]"
-            : "border-[var(--nc-border)] bg-white"
+            ? "border-(--nc-dark-border) bg-(--nc-dark-card)"
+            : "border-(--nc-border) bg-white"
         }
       `}
     >
       {/* LEFT: PAGE INFORMATION */}
       <div className="min-w-0">
         <div className="mb-2 flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[var(--nc-primary)]" />
+          <span className="h-2 w-2 rounded-full bg-(--nc-primary)" />
 
-          <span className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--nc-primary)]">
+          <span className="text-xs font-bold uppercase tracking-[0.18em] text-(--nc-primary)">
             Store Management
           </span>
         </div>
 
         <h1
           className={`text-2xl font-bold tracking-tight sm:text-3xl ${
-            isDark ? "text-white" : "text-[var(--nc-text)]"
+            isDark ? "text-white" : "text-(--nc-text)"
           }`}
         >
           Users Management
@@ -43,8 +43,8 @@ function UserManagement({
         <p
           className={`mt-1 text-sm ${
             isDark
-              ? "text-[var(--nc-dark-muted)]"
-              : "text-[var(--nc-text-muted)]"
+              ? "text-(--nc-dark-muted)"
+              : "text-(--nc-text-muted)"
           }`}
         >
           Manage your administrators and customers in one place.
@@ -58,17 +58,17 @@ function UserManagement({
           className={`
             flex min-h-11 min-w-0 flex-1 items-center gap-3
             rounded-xl border px-4 transition
-            focus-within:border-[var(--nc-primary)]
+            focus-within:border-(--nc-primary)
             focus-within:ring-2 focus-within:ring-cyan-400/10
             xl:w-72
             ${
               isDark
-                ? "border-[var(--nc-dark-border)] bg-[var(--nc-dark-page)]"
-                : "border-[var(--nc-border)] bg-slate-50"
+                ? "border-(--nc-dark-border) bg-(--nc-dark-page)"
+                : "border-(--nc-border) bg-slate-50"
             }
           `}
         >
-          <i className="fa-solid fa-magnifying-glass text-sm text-[var(--nc-text-secondary)]" />
+          <i className="fa-solid fa-magnifying-glass text-sm text-(--nc-text-secondary)" />
 
           <input
             type="search"
@@ -77,7 +77,7 @@ function UserManagement({
             placeholder="Search users..."
             aria-label="Search users"
             className={`min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-slate-400 ${
-              isDark ? "text-white" : "text-[var(--nc-text)]"
+              isDark ? "text-white" : "text-(--nc-text)"
             }`}
           />
 
@@ -86,7 +86,7 @@ function UserManagement({
               type="button"
               onClick={() => onSearchChange("")}
               aria-label="Clear search"
-              className="text-slate-400 transition hover:text-[var(--nc-primary)]"
+              className="text-slate-400 transition hover:text-(--nc-primary)"
             >
               <i className="fa-solid fa-xmark" />
             </button>
@@ -100,12 +100,12 @@ function UserManagement({
           className="
             inline-flex min-h-11 shrink-0 items-center
             justify-center gap-2 rounded-xl
-            bg-[var(--nc-primary)] px-5
+            bg-(--nc-primary) px-5
             text-sm font-bold text-slate-950
             shadow-sm shadow-cyan-500/10
             transition-all duration-200
             hover:-translate-y-0.5
-            hover:bg-[var(--nc-primary-hover)]
+            hover:bg-(--nc-primary-hover)
             hover:shadow-lg hover:shadow-cyan-500/20
             active:translate-y-0
           "

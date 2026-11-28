@@ -28,8 +28,13 @@ export async function verifyRegistrationOtp(verification) {
  * @param {{email: string, password: string}} credentials Login credentials.
  * @returns {Promise<Object>} The API response, including the documented token and user fields.
  */
-export async function login(credentials) {
+export async function loginUser(credentials) {
   const { data } = await api.post("/auth/login", credentials);
+  return data;
+}
+
+export async function verifyAdmin() {
+  const { data } = await api.get("/auth/admin-test");
   return data;
 }
 

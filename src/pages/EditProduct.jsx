@@ -4,7 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { getProductById, updateProduct } from "../api/products";
 
 import ProductForm from "../components/products/form/ProductForm";
-import LoadingPage from "./LoadingPage";
+import ProductFormSkeleton from "../components/common/skeletons/ProductFormSkeleton";
 
 import { unwrapProductResponse } from "../utils/productFormHelpers";
 
@@ -93,10 +93,12 @@ function EditProduct() {
     }
   };
 
+  // Show the product form skeleton while fetching product details.
   if (loading) {
-    return <LoadingPage />;
+    return <ProductFormSkeleton />;
   }
 
+  // Error state
   if (pageError || !product) {
     return (
       <div className="min-h-[60vh] bg-(--nc-page-bg) p-5 sm:p-8">
