@@ -1,19 +1,23 @@
 import axios from "axios";
 
-const DEFAULT_API_BASE_URL = "https://e-commerce-api-3wara.vercel.app";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.trim();
+
+if (!API_BASE_URL) {
+  throw new Error(
+    "Missing VITE_API_BASE_URL. Please configure it in your .env file.",
+  );
+}
 
 let authToken = null;
 
 /**
- * Central Axios client for the Koda Store API.
+ * Central Axios client for the NexCart API.
  *
- * Cookie credentials support the documented httpOnly token cookie. The optional
- * in-memory bearer token supports the alternative bearerAuth scheme.
+ * Uses the configured API URL and supports cookie-based
+ * and bearer-token authentication.
  */
 export const api = axios.create({
-  baseURL: (
-    import.meta.env.VITE_API_BASE_URL || DEFAULT_API_BASE_URL
-  ).replace(/\/+$/, ""),
+  baseURL: API_BASE_URL.replace(/\/+$/, ""),
   timeout: 15000,
   withCredentials: true,
   headers: {
@@ -21,6 +25,7 @@ export const api = axios.create({
   },
 });
 
+// Attach the JWT to protected API requests.
 api.interceptors.request.use((config) => {
   if (authToken) {
     config.headers.set("Authorization", `Bearer ${authToken}`);
@@ -32,11 +37,9 @@ api.interceptors.request.use((config) => {
 });
 
 /**
- * Sets or clears the in-memory JWT used for documented bearer authentication.
- * The API's httpOnly cookie authentication works independently of this helper.
+ * Sets or clears the in-memory JWT.
  *
- * @param {string|null} token JWT returned by the documented login operation, or null to clear it.
- * @returns {void}
+ * @param {string|null} token JWT or null.
  */
 export function setAuthToken(token) {
   if (token !== null && typeof token !== "string") {
@@ -44,4 +47,10 @@ export function setAuthToken(token) {
   }
 
   authToken = token?.trim() || null;
+
+  if (authToken) {
+    sessionStorage.setItem("nexcart-token", authToken);
+  } else {
+    sessionStorage.removeItem("nexcart-token");
+  }
 }

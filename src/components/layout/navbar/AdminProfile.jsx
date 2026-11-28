@@ -1,22 +1,26 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTheme } from "../../../context/ThemeContext";
+import { setAuthToken } from "../../../api/axios";
 
-function AdminProfile({ adminName = "AdminText" }) {
+function AdminProfile({ adminName = "Admin" }) {
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
   const { isDark } = useTheme();
 
   const handleLogout = () => {
-    // Remove the authentication session
-    sessionStorage.removeItem("nexcart-demo-auth");
-    sessionStorage.removeItem("nexcart-demo-user");
+    // Remove the real authentication session.
+    sessionStorage.removeItem("nexcart-token");
+    sessionStorage.removeItem("nexcart-auth-user");
     sessionStorage.removeItem("adminName");
 
-    // Close the profile dropdown
+    // Clear the in-memory Axios authentication token.
+    setAuthToken(null);
+
+    // Close the profile dropdown.
     setIsOpen(false);
 
-    // Navigate to login page
+    // Redirect to login and prevent returning to the protected page.
     navigate("/login", { replace: true });
   };
 

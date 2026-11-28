@@ -22,37 +22,41 @@ export function getProductLabel(value) {
   return "Uncategorized";
 }
 
+/**
+ * Extracts all available product image URLs.
+ * Supports strings and image objects.
+ */
+export function getProductImages(product) {
+  if (!product || typeof product !== "object") return [];
+
+  const rawImages = product.images ?? product.image ?? [];
+
+  const imageList = Array.isArray(rawImages) ? rawImages : [rawImages];
+
+  return imageList
+    .map((image) => {
+      if (typeof image === "string") {
+        return image.trim();
+      }
+
+      if (image && typeof image === "object") {
+        return image.url ?? image.secure_url ?? image.src ?? image.path ?? "";
+      }
+
+      return "";
+    })
+    .filter((url) => typeof url === "string" && url.trim() !== "");
+}
+
+/**
+ * Backward-compatible helper for components
+ * that only need the first product image.
+ */
 export function getProductImage(product) {
-  if (!product || typeof product !== "object") return "";
-
-  const images = product.images;
-
-  if (Array.isArray(images) && images.length > 0) {
-    const first = images[0];
-
-    if (typeof first === "string") return first;
-
-    if (first && typeof first === "object") {
-      return first.url ?? first.secure_url ?? first.src ?? "";
-    }
-  }
-
-  if (typeof images === "string") return images;
-
-  if (typeof product.image === "string") return product.image;
-
-  if (product.image && typeof product.image === "object") {
-    return (
-      product.image.url ?? product.image.secure_url ?? product.image.src ?? ""
-    );
-  }
-
-  return "";
+  return getProductImages(product)[0] ?? "";
 }
 
 export function extractProducts(response) {
-  // API service functions return the response body directly.
-  // These fallbacks also support common nested response envelopes.
   const candidates = [
     response?.products,
     response?.data?.products,

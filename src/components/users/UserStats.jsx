@@ -45,8 +45,8 @@ function UserStats({ users }) {
           key={stat.title}
           className={`group relative overflow-hidden rounded-2xl border p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
             isDark
-              ? "border-[var(--nc-dark-border)] bg-[var(--nc-dark-card)]"
-              : "border-[var(--nc-border)] bg-white"
+              ? "border-(--nc-dark-border) bg-(--nc-dark-card)"
+              : "border-(--nc-border) bg-white"
           }`}
         >
           <div className="flex items-start justify-between">
@@ -54,8 +54,8 @@ function UserStats({ users }) {
               <p
                 className={`text-sm font-medium ${
                   isDark
-                    ? "text-[var(--nc-dark-muted)]"
-                    : "text-[var(--nc-text-muted)]"
+                    ? "text-(--nc-dark-muted)"
+                    : "text-(--nc-text-muted)"
                 }`}
               >
                 {stat.title}
@@ -63,7 +63,7 @@ function UserStats({ users }) {
 
               <h2
                 className={`mt-3 text-3xl font-bold tracking-tight ${
-                  isDark ? "text-white" : "text-[var(--nc-text)]"
+                  isDark ? "text-white" : "text-(--nc-text)"
                 }`}
               >
                 {stat.value.toLocaleString()}
@@ -80,8 +80,8 @@ function UserStats({ users }) {
           <p
             className={`mt-4 text-xs ${
               isDark
-                ? "text-[var(--nc-dark-muted)]"
-                : "text-[var(--nc-text-muted)]"
+                ? "text-(--nc-dark-muted)"
+                : "text-(--nc-text-muted)"
             }`}
           >
             {stat.description}

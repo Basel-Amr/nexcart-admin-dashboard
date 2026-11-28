@@ -1,7 +1,7 @@
 import UserInfo from "./UserInfo";
 import { useTheme } from "../../context/ThemeContext";
 
-function UserTable({ users, onEdit, onUsersChange }) {
+function UserTable({ users = [], onEdit, onUsersChange }) {
   const { isDark } = useTheme();
 
   const headers = [
@@ -13,6 +13,11 @@ function UserTable({ users, onEdit, onUsersChange }) {
     "Actions",
   ];
 
+  // Support both local user IDs and API MongoDB IDs.
+  const getUserKey = (user, index) => {
+    return user._id ?? user.id ?? user.email ?? `user-${index}`;
+  };
+
   return (
     <div
       className={`
@@ -20,27 +25,28 @@ function UserTable({ users, onEdit, onUsersChange }) {
         transition-colors duration-200
         ${
           isDark
-            ? "border-[var(--nc-dark-border)] bg-[var(--nc-dark-card)]"
-            : "border-[var(--nc-border)] bg-white"
+            ? "border-(--nc-dark-border) bg-(--nc-dark-card)"
+            : "border-(--nc-border) bg-white"
         }
       `}
     >
       {/* Table heading */}
+
       <div
         className={`
           flex flex-col gap-3 border-b px-4 py-4
           sm:flex-row sm:items-center sm:justify-between sm:px-5
           ${
             isDark
-              ? "border-[var(--nc-dark-border)]"
-              : "border-[var(--nc-border)]"
+              ? "border-(--nc-dark-border)"
+              : "border-(--nc-border)"
           }
         `}
       >
         <div>
           <h3
             className={`font-bold ${
-              isDark ? "text-white" : "text-[var(--nc-text)]"
+              isDark ? "text-white" : "text-(--nc-text)"
             }`}
           >
             All Users
@@ -49,8 +55,8 @@ function UserTable({ users, onEdit, onUsersChange }) {
           <p
             className={`mt-1 text-xs ${
               isDark
-                ? "text-[var(--nc-dark-muted)]"
-                : "text-[var(--nc-text-muted)]"
+                ? "text-(--nc-dark-muted)"
+                : "text-(--nc-text-muted)"
             }`}
           >
             User accounts registered in your store.
@@ -62,7 +68,7 @@ function UserTable({ users, onEdit, onUsersChange }) {
             w-fit rounded-lg px-3 py-1.5 text-xs font-bold
             ${
               isDark
-                ? "bg-[var(--nc-dark-page)] text-[var(--nc-dark-muted)]"
+                ? "bg-(--nc-dark-page) text-(--nc-dark-muted)"
                 : "bg-slate-100 text-slate-600"
             }
           `}
@@ -72,10 +78,11 @@ function UserTable({ users, onEdit, onUsersChange }) {
       </div>
 
       {/* Desktop and large tablet table */}
+
       <div className="hidden w-full overflow-x-auto lg:block">
-        <table className="w-full min-w-[900px] border-collapse text-left">
+        <table className="w-full min-2-225 border-collapse text-left">
           <thead
-            className={isDark ? "bg-[var(--nc-dark-page)]" : "bg-slate-50"}
+            className={isDark ? "bg-(--nc-dark-page)" : "bg-slate-50"}
           >
             <tr>
               {headers.map((header) => (
@@ -86,8 +93,8 @@ function UserTable({ users, onEdit, onUsersChange }) {
                     text-[11px] font-bold uppercase tracking-wider
                     ${
                       isDark
-                        ? "text-[var(--nc-dark-muted)]"
-                        : "text-[var(--nc-text-muted)]"
+                        ? "text-(--nc-dark-muted)"
+                        : "text-(--nc-text-muted)"
                     }
                   `}
                 >
@@ -99,9 +106,9 @@ function UserTable({ users, onEdit, onUsersChange }) {
 
           <tbody>
             {users.length > 0 ? (
-              users.map((user) => (
+              users.map((user, index) => (
                 <UserInfo
-                  key={user.id}
+                  key={getUserKey(user, index)}
                   user={user}
                   onEdit={onEdit}
                   onUsersChange={onUsersChange}
@@ -110,7 +117,7 @@ function UserTable({ users, onEdit, onUsersChange }) {
               ))
             ) : (
               <tr>
-                <td colSpan={6}>
+                <td colSpan={headers.length}>
                   <EmptyUsers isDark={isDark} />
                 </td>
               </tr>
@@ -120,11 +127,12 @@ function UserTable({ users, onEdit, onUsersChange }) {
       </div>
 
       {/* Mobile and tablet user cards */}
+
       <div className="grid grid-cols-1 gap-3 p-3 lg:hidden sm:p-4">
         {users.length > 0 ? (
-          users.map((user) => (
+          users.map((user, index) => (
             <UserInfo
-              key={user.id}
+              key={getUserKey(user, index)}
               user={user}
               onEdit={onEdit}
               onUsersChange={onUsersChange}
@@ -142,13 +150,13 @@ function UserTable({ users, onEdit, onUsersChange }) {
 function EmptyUsers({ isDark }) {
   return (
     <div className="px-4 py-12 text-center sm:py-16">
-      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--nc-primary)]/10 text-[var(--nc-primary)]">
+      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-(--nc-primary)/10 text-(--nc-primary)">
         <i className="fa-solid fa-user-slash text-xl" />
       </div>
 
       <h4
         className={`mt-4 font-bold ${
-          isDark ? "text-white" : "text-[var(--nc-text)]"
+          isDark ? "text-white" : "text-(--nc-text)"
         }`}
       >
         No users found
@@ -156,7 +164,7 @@ function EmptyUsers({ isDark }) {
 
       <p
         className={`mt-1 text-sm ${
-          isDark ? "text-[var(--nc-dark-muted)]" : "text-[var(--nc-text-muted)]"
+          isDark ? "text-(--nc-dark-muted)" : "text-(--nc-text-muted)"
         }`}
       >
         Try another search or add a new user.

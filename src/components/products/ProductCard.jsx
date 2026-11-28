@@ -1,19 +1,29 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
+
 import {
   formatProductPrice,
   getProductId,
-  getProductImage,
+  getProductImages,
   getProductLabel,
   getProductStock,
 } from "../../utils/productHelpers";
 
+import "./ProductCard.css";
+
 function ProductCard({ product = {}, onDelete = () => {}, deleting = false }) {
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [imageFailed, setImageFailed] = useState(false);
+  const [imageDirection, setImageDirection] = useState("next");
+  const [animationKey, setAnimationKey] = useState(0);
+
   const productId = getProductId(product);
-  const image = getProductImage(product);
+  const images = getProductImages(product);
   const stock = getProductStock(product);
 
   const name = product.name || "Untitled Product";
   const category = getProductLabel(product.category);
+
   const subcategory =
     product.subcategory &&
     getProductLabel(product.subcategory) !== "Uncategorized"
@@ -22,6 +32,7 @@ function ProductCard({ product = {}, onDelete = () => {}, deleting = false }) {
 
   const price = Number(product.price) || 0;
   const discountPrice = Number(product.discountPrice);
+
   const hasDiscount =
     Number.isFinite(discountPrice) &&
     discountPrice > 0 &&
@@ -48,32 +59,61 @@ function ProductCard({ product = {}, onDelete = () => {}, deleting = false }) {
             dot: "bg-emerald-500",
           };
 
+  const hasMultipleImages = images.length > 1;
+  const activeImage = images[activeImageIndex];
+
+  // Navigate between product images.
+  const changeImage = (direction) => {
+    if (!hasMultipleImages) return;
+
+    setImageDirection(direction);
+    setImageFailed(false);
+    setAnimationKey((previous) => previous + 1);
+
+    setActiveImageIndex((currentIndex) => {
+      if (direction === "next") {
+        return (currentIndex + 1) % images.length;
+      }
+
+      return (currentIndex - 1 + images.length) % images.length;
+    });
+  };
+
+  // Navigate directly using the image indicators.
+  const selectImage = (index) => {
+    if (index === activeImageIndex) return;
+
+    setImageDirection(index > activeImageIndex ? "next" : "prev");
+    setImageFailed(false);
+    setAnimationKey((previous) => previous + 1);
+    setActiveImageIndex(index);
+  };
+
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-(--nc-border-color) bg-(--nc-surface) shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-(--nc-primary)/40 hover:shadow-xl">
-      {/* Product image */}
-      <div className="relative aspect-[4/3] overflow-hidden bg-(--nc-hover-bg)">
-        {image ? (
+      {/* Product image carousel */}
+      <div className="nc-product-gallery group/gallery relative aspect-[4/3] overflow-hidden bg-(--nc-hover-bg)">
+        {/* Active product image */}
+        {activeImage && !imageFailed ? (
           <img
-            src={image}
-            alt={name}
+            key={animationKey}
+            src={activeImage}
+            alt={`${name} - Image ${activeImageIndex + 1}`}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            onError={(event) => {
-              event.currentTarget.style.display = "none";
-            }}
+            className={`nc-product-image nc-image-enter-${imageDirection}`}
+            onError={() => setImageFailed(true)}
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-(--nc-text-secondary)">
-            <div className="text-center">
-              <i className="fa-regular fa-image text-4xl opacity-40" />
-              <p className="mt-2 text-xs">No image available</p>
-            </div>
+          <div className="flex h-full w-full flex-col items-center justify-center text-(--nc-text-secondary)">
+            <i className="fa-regular fa-image text-4xl opacity-40" />
+            <p className="mt-2 text-xs">Image unavailable</p>
           </div>
         )}
 
         {/* Image overlay */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-70" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/5" />
 
+        {/* Featured badge */}
         {product.featured && (
           <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wide text-slate-950 shadow-lg">
             <i className="fa-solid fa-star" />
@@ -81,10 +121,63 @@ function ProductCard({ product = {}, onDelete = () => {}, deleting = false }) {
           </span>
         )}
 
+        {/* Discount badge */}
         {hasDiscount && (
           <span className="absolute right-3 top-3 rounded-full bg-rose-500 px-3 py-1.5 text-xs font-bold text-white shadow-lg">
             Sale
           </span>
+        )}
+
+        {/* Image counter */}
+        {images.length > 1 && (
+          <div className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-black/60 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-md">
+            {activeImageIndex + 1} / {images.length}
+          </div>
+        )}
+
+        {/* Image navigation */}
+        {hasMultipleImages && (
+          <>
+            {/* Previous image */}
+            <button
+              type="button"
+              onClick={() => changeImage("prev")}
+              aria-label="Previous product image"
+              className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white opacity-100 shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-(--nc-primary) sm:opacity-0 sm:group-hover/gallery:opacity-100"
+            >
+              <i className="fa-solid fa-chevron-left text-xs" />
+            </button>
+
+            {/* Next image */}
+            <button
+              type="button"
+              onClick={() => changeImage("next")}
+              aria-label="Next product image"
+              className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white opacity-100 shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-(--nc-primary) sm:opacity-0 sm:group-hover/gallery:opacity-100"
+            >
+              <i className="fa-solid fa-chevron-right text-xs" />
+            </button>
+          </>
+        )}
+
+        {/* Animated image indicators */}
+        {hasMultipleImages && (
+          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-white/10 bg-black/40 px-2.5 py-2 backdrop-blur-md">
+            {images.map((image, index) => (
+              <button
+                key={`${index}-${image}`}
+                type="button"
+                onClick={() => selectImage(index)}
+                aria-label={`Show product image ${index + 1}`}
+                aria-current={activeImageIndex === index ? "true" : undefined}
+                className={`h-1.5 rounded-full transition-all duration-500 ease-out ${
+                  activeImageIndex === index
+                    ? "w-6 bg-white shadow-[0_0_8px_rgba(255,255,255,0.7)]"
+                    : "w-1.5 bg-white/50 hover:bg-white/90"
+                }`}
+              />
+            ))}
+          </div>
         )}
 
         {/* Quick edit action */}
@@ -101,6 +194,7 @@ function ProductCard({ product = {}, onDelete = () => {}, deleting = false }) {
 
       {/* Product details */}
       <div className="flex flex-1 flex-col p-4">
+        {/* Category */}
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <span className="rounded-md bg-(--nc-primary)/10 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-(--nc-primary)">
             {category}
@@ -113,10 +207,12 @@ function ProductCard({ product = {}, onDelete = () => {}, deleting = false }) {
           )}
         </div>
 
+        {/* Product name */}
         <h3 className="line-clamp-2 min-h-12 text-base font-bold leading-6 text-(--nc-text-primary)">
           {name}
         </h3>
 
+        {/* Product description */}
         <p className="mt-1 line-clamp-2 min-h-9 text-xs leading-5 text-(--nc-text-secondary)">
           {product.shortDescription ||
             product.description ||
@@ -143,6 +239,7 @@ function ProductCard({ product = {}, onDelete = () => {}, deleting = false }) {
             </div>
           </div>
 
+          {/* Rating */}
           {Number(product.averageRating ?? product.rating) > 0 && (
             <div className="flex items-center gap-1 text-xs font-bold text-amber-500">
               <i className="fa-solid fa-star" />
@@ -165,7 +262,7 @@ function ProductCard({ product = {}, onDelete = () => {}, deleting = false }) {
           </span>
         </div>
 
-        {/* Actions */}
+        {/* Product actions */}
         <div className="mt-4 grid grid-cols-[1fr_auto] gap-2">
           {productId ? (
             <Link

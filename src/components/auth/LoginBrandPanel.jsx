@@ -5,93 +5,117 @@ const features = [
     id: 1,
     icon: "fa-solid fa-chart-line",
     title: "Smart Analytics",
+    description: "Understand your store performance.",
   },
   {
     id: 2,
     icon: "fa-solid fa-box-open",
     title: "Inventory Management",
+    description: "Keep products and stock organized.",
   },
   {
     id: 3,
     icon: "fa-solid fa-users",
     title: "Customer Insights",
+    description: "Get closer to your customers.",
   },
   {
     id: 4,
     icon: "fa-solid fa-shield-halved",
     title: "Secure Administration",
+    description: "Manage your store with confidence.",
   },
 ];
 
 function LoginBrandPanel() {
   return (
-    <div className="nc-login-left-panel hidden flex-col justify-center bg-(--nc-dark-card) p-8 text-white lg:flex xl:p-12">
-      {/* Brand logo */}
-      <div className="mb-10 flex w-full items-center gap-5">
-        <img
-          src={NexCartLogo}
-          alt="NexCart Logo"
-          className="h-24 w-24 shrink-0 object-contain drop-shadow-[0_8px_18px_rgba(0,190,235,0.18)] transition-transform duration-300 hover:-translate-y-1"
-        />
+    <section className="nc-login-left-panel relative hidden min-w-0 flex-col justify-between overflow-hidden p-8 text-white lg:flex xl:p-12">
+      {/* Decorative background elements */}
+      <div className="nc-brand-orb nc-brand-orb-one" />
+      <div className="nc-brand-orb nc-brand-orb-two" />
+      <div className="nc-brand-decoration" />
 
-        <h1 className="m-0 whitespace-nowrap text-5xl font-extrabold leading-none tracking-tight sm:text-6xl">
-          Nex<span className="text-(--nc-primary)">Cart</span>
-        </h1>
-      </div>
+      <div className="relative z-10">
+        {/* Brand */}
+        <div className="flex items-center gap-4">
+          <div className="nc-brand-logo-frame">
+            <img
+              src={NexCartLogo}
+              alt="NexCart logo"
+              className="h-[68px] w-[68px] object-contain"
+            />
+          </div>
 
-      {/* Brand message */}
-      <div className="w-full max-w-xl">
-        <h2 className="flex flex-wrap items-center gap-x-3 text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl xl:text-4xl">
-          <span>Your Store.</span>
-          <span className="text-(--nc-primary)">Your Control.</span>
-        </h2>
+          <div>
+            <h1 className="text-5xl font-black tracking-[-0.055em] xl:text-6xl">
+              Nex<span className="text-(--nc-primary)">Cart</span>
+            </h1>
 
-        {/* Accent divider */}
-        <div className="my-4 h-1.5 w-24 overflow-hidden rounded-full bg-(--nc-primary)/20">
-          <div className="h-full w-full rounded-full bg-(--nc-primary) shadow-[0_0_12px_var(--nc-primary)]" />
+            <p className="mt-2 text-[9px] font-bold uppercase tracking-[0.3em] text-slate-400">
+              Commerce Control Center
+            </p>
+          </div>
         </div>
 
-        <p className="max-w-md text-sm leading-7 text-slate-400 xl:text-base">
-          Manage your e-commerce business with ease. Track sales, organize
-          inventory, and control your store from one powerful dashboard.
-        </p>
-      </div>
+        {/* Brand message */}
+        <div className="mt-14 max-w-lg xl:mt-20">
+          <span className="nc-eyebrow">
+            <span className="nc-eyebrow-line" />
+            COMMERCE, REIMAGINED
+          </span>
 
-      {/* Features */}
-      <div className="mt-7 space-y-4 xl:mt-9 xl:space-y-5">
-        {features.map((feature) => (
-          <div
-            key={feature.id}
-            className="
-              group relative flex cursor-default items-center gap-3
-              overflow-hidden rounded-xl border border-transparent
-              px-3 py-3 text-sm text-slate-400
-              transition-all duration-300 ease-out
-              hover:translate-x-2
-              hover:border-cyan-400/20
-              hover:bg-cyan-400/[0.06]
-              hover:text-white
-              xl:gap-4 xl:px-4 xl:py-3.5 xl:text-base
-            "
-          >
-            <i
-              className={`${feature.icon} w-5 text-center text-(--nc-primary)`}
-            />
+          <h2 className="mt-5 text-4xl font-extrabold leading-[1.15] tracking-tight text-white xl:text-[48px]">
+            Your Store.
+            <br />
+            <span className="nc-gold-heading">Your Control.</span>
+          </h2>
 
-            <span>{feature.title}</span>
-          </div>
-        ))}
+          <div className="nc-brand-divider mt-6" />
+
+          <p className="mt-6 max-w-md text-sm leading-7 text-slate-400 xl:text-base">
+            One powerful workspace to manage your e-commerce business. Track
+            performance, organize inventory, and make smarter decisions with
+            confidence.
+          </p>
+        </div>
+
+        {/* Features */}
+        <div className="mt-10 grid max-w-xl grid-cols-1 gap-3 xl:mt-12 xl:grid-cols-2">
+          {features.map((feature) => (
+            <div key={feature.id} className="nc-login-feature group">
+              <div className="nc-login-feature-icon">
+                <i className={feature.icon} />
+              </div>
+
+              <div className="min-w-0">
+                <h3 className="text-xs font-bold text-white xl:text-sm">
+                  {feature.title}
+                </h3>
+
+                <p className="mt-1 text-[10px] leading-relaxed text-slate-400 xl:text-xs">
+                  {feature.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Brand footer */}
-      <div className="mt-10 flex items-center gap-3">
-        <span className="h-2 w-2 shrink-0 rounded-full bg-(--nc-primary) shadow-[0_0_12px_rgba(0,190,235,0.65)]" />
+      <div className="relative z-10 mt-10 flex items-center justify-between gap-4 border-t border-(--nc-dark-border) pt-5">
+        <div className="flex items-center gap-3">
+          <span className="nc-live-indicator" />
 
-        <span className="text-[9px] font-bold tracking-[2px] text-slate-400 sm:text-[10px]">
-          SMARTER COMMERCE. SIMPLER MANAGEMENT.
+          <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-slate-400">
+            Smarter commerce. Simpler management.
+          </span>
+        </div>
+
+        <span className="text-[9px] font-semibold tracking-wider text-slate-400">
+          EST. NEXCART
         </span>
       </div>
-    </div>
+    </section>
   );
 }
 

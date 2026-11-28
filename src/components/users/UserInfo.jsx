@@ -4,7 +4,14 @@ import { useTheme } from "../../context/ThemeContext";
 function UserInfo({ user, onEdit, onUsersChange, variant = "table" }) {
   const { isDark } = useTheme();
 
-  const initials = (user.username || "U")
+  // Support both API and local ID formats.
+  const userId = user._id ?? user.id;
+
+  const username = user.username || user.name || "Unknown User";
+
+  const isVerified = Boolean(user.verified ?? user.isVerified);
+
+  const initials = username
     .split(" ")
     .filter(Boolean)
     .map((part) => part[0])
@@ -12,13 +19,13 @@ function UserInfo({ user, onEdit, onUsersChange, variant = "table" }) {
     .join("")
     .toUpperCase();
 
-  const isAdmin = user.role === "admin";
+  const isAdmin = user.role?.toLowerCase() === "admin";
 
-  const nameColor = isDark ? "text-white" : "text-[var(--nc-text)]";
+  const nameColor = isDark ? "text-white" : "text-(--nc-text)";
 
   const mutedColor = isDark
-    ? "text-[var(--nc-dark-muted)]"
-    : "text-[var(--nc-text-muted)]";
+    ? "text-(--nc-dark-muted)"
+    : "text-(--nc-text-muted)";
 
   const secondaryColor = isDark ? "text-slate-300" : "text-slate-600";
 
@@ -26,28 +33,30 @@ function UserInfo({ user, onEdit, onUsersChange, variant = "table" }) {
     ? "bg-violet-500/10 text-violet-500"
     : "bg-blue-500/10 text-blue-500";
 
-  const verificationBadge = user.verified
-    ? "text-emerald-500"
-    : "text-amber-500";
+  const verificationBadge = isVerified ? "text-emerald-500" : "text-amber-500";
 
-  // Shared user identity
+  // =========================================
+  // USER IDENTITY
+  // =========================================
+
   const UserIdentity = () => (
     <div className="flex min-w-0 items-center gap-3">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--nc-primary)]/10 text-sm font-bold text-[var(--nc-primary)]">
-        {initials}
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-(--nc-primary)/10 text-sm font-bold text-(--nc-primary)">
+        {initials || "U"}
       </div>
 
       <div className="min-w-0">
-        <p className={`truncate text-sm font-bold ${nameColor}`}>
-          {user.username}
-        </p>
+        <p className={`truncate text-sm font-bold ${nameColor}`}>{username}</p>
 
-        <p className={`mt-1 text-xs ${mutedColor}`}>ID: #{user.id}</p>
+        <p className={`mt-1 text-xs ${mutedColor}`}>ID: #{userId || "N/A"}</p>
       </div>
     </div>
   );
 
-  // Shared role badge
+  // =========================================
+  // ROLE BADGE
+  // =========================================
+
   const RoleBadge = () => (
     <span
       className={`
@@ -57,29 +66,43 @@ function UserInfo({ user, onEdit, onUsersChange, variant = "table" }) {
       `}
     >
       <i className={`fa-solid ${isAdmin ? "fa-shield-halved" : "fa-user"}`} />
+
       {isAdmin ? "Admin" : "Customer"}
     </span>
   );
 
-  // Shared verification status
+  // =========================================
+  // VERIFICATION STATUS
+  // =========================================
+
   const VerificationStatus = () => (
     <span
       className={`inline-flex items-center gap-1.5 text-xs font-semibold ${verificationBadge}`}
     >
       <i
-        className={`fa-solid ${user.verified ? "fa-circle-check" : "fa-clock"}`}
+        className={`fa-solid ${isVerified ? "fa-circle-check" : "fa-clock"}`}
       />
 
-      {user.verified ? "Verified" : "Pending"}
+      {isVerified ? "Verified" : "Pending"}
     </span>
   );
 
-  // Shared actions
+  // =========================================
+  // USER ACTIONS
+  // =========================================
+
   const Actions = () => (
-    <UserActions user={user} onEdit={onEdit} onUsersChange={onUsersChange} />
+    <UserActions
+      user={{ ...user, id: userId }}
+      onEdit={onEdit}
+      onUsersChange={onUsersChange}
+    />
   );
 
-  // Desktop table row
+  // =========================================
+  // DESKTOP TABLE ROW
+  // =========================================
+
   if (variant === "table") {
     return (
       <tr
@@ -87,22 +110,27 @@ function UserInfo({ user, onEdit, onUsersChange, variant = "table" }) {
           border-b transition-colors duration-200
           ${
             isDark
-              ? "border-[var(--nc-dark-border)] hover:bg-white/[0.025]"
-              : "border-[var(--nc-border)] hover:bg-slate-50"
+              ? "border-(--nc-dark-border) hover:bg-white/[0.025]"
+              : "border-(--nc-border) hover:bg-slate-50"
           }
         `}
       >
         {/* User */}
+
         <td className="px-5 py-4">
           <UserIdentity />
         </td>
 
         {/* Email */}
+
         <td className="px-5 py-4">
-          <p className={`min-w-48 text-sm ${secondaryColor}`}>{user.email}</p>
+          <p className={`min-w-48 text-sm ${secondaryColor}`}>
+            {user.email || "Not provided"}
+          </p>
         </td>
 
         {/* Phone */}
+
         <td className="px-5 py-4">
           <p className={`min-w-32 text-sm ${secondaryColor}`}>
             {user.phone || "Not provided"}
@@ -110,16 +138,19 @@ function UserInfo({ user, onEdit, onUsersChange, variant = "table" }) {
         </td>
 
         {/* Role */}
+
         <td className="px-5 py-4">
           <RoleBadge />
         </td>
 
         {/* Verification */}
+
         <td className="px-5 py-4">
           <VerificationStatus />
         </td>
 
         {/* Actions */}
+
         <td className="px-5 py-4">
           <Actions />
         </td>
@@ -127,7 +158,10 @@ function UserInfo({ user, onEdit, onUsersChange, variant = "table" }) {
     );
   }
 
-  // Responsive mobile/tablet card
+  // =========================================
+  // RESPONSIVE MOBILE / TABLET CARD
+  // =========================================
+
   return (
     <div
       className={`
@@ -136,30 +170,33 @@ function UserInfo({ user, onEdit, onUsersChange, variant = "table" }) {
         hover:-translate-y-0.5
         ${
           isDark
-            ? "border-[var(--nc-dark-border)] bg-[var(--nc-dark-page)]/50 hover:border-[var(--nc-primary)]/40"
-            : "border-[var(--nc-border)] bg-slate-50 hover:border-[var(--nc-primary)]/50"
+            ? "border-(--nc-dark-border) bg-(--nc-dark-page)/50 hover:border-(--nc-primary)/40"
+            : "border-(--nc-border) bg-slate-50 hover:border-(--nc-primary)/50"
         }
       `}
     >
       {/* User identity and role */}
+
       <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
         <UserIdentity />
         <RoleBadge />
       </div>
 
       {/* User information */}
+
       <div
         className={`
           mt-4 grid grid-cols-1 gap-3 border-t pt-4
           sm:grid-cols-2
           ${
             isDark
-              ? "border-[var(--nc-dark-border)]"
-              : "border-[var(--nc-border)]"
+              ? "border-(--nc-dark-border)"
+              : "border-(--nc-border)"
           }
         `}
       >
         {/* Email */}
+
         <div className="min-w-0">
           <p
             className={`mb-1 text-[10px] font-bold uppercase tracking-wider ${mutedColor}`}
@@ -167,10 +204,13 @@ function UserInfo({ user, onEdit, onUsersChange, variant = "table" }) {
             Email Address
           </p>
 
-          <p className={`break-all text-sm ${secondaryColor}`}>{user.email}</p>
+          <p className={`break-all text-sm ${secondaryColor}`}>
+            {user.email || "Not provided"}
+          </p>
         </div>
 
         {/* Phone */}
+
         <div className="min-w-0">
           <p
             className={`mb-1 text-[10px] font-bold uppercase tracking-wider ${mutedColor}`}
@@ -185,14 +225,15 @@ function UserInfo({ user, onEdit, onUsersChange, variant = "table" }) {
       </div>
 
       {/* Verification and actions */}
+
       <div
         className={`
           mt-4 flex flex-col gap-4 border-t pt-4
           sm:flex-row sm:items-center sm:justify-between
           ${
             isDark
-              ? "border-[var(--nc-dark-border)]"
-              : "border-[var(--nc-border)]"
+              ? "border-(--nc-dark-border)"
+              : "border-(--nc-border)"
           }
         `}
       >
