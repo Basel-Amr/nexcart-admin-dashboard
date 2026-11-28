@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useState } from "react";
 
 import { getAdminDashboard } from "../api/orders";
@@ -22,7 +23,6 @@ function Dashboard() {
 
       const response = await getAdminDashboard();
 
-      // Support both direct API data and Axios response formats.
       const data =
         response?.dashboard ??
         response?.data?.dashboard ??
@@ -51,12 +51,10 @@ function Dashboard() {
     fetchDashboard();
   }, [fetchDashboard]);
 
-  // Initial loading: show dashboard skeleton.
   if (loading && !dashboardData) {
     return <DashboardSkeleton />;
   }
 
-  // Error state: show error only when no previous data is available.
   if (error && !dashboardData) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center">
@@ -101,7 +99,6 @@ function Dashboard() {
 
       <RecentOrders orders={dashboardData.recentOrders} />
 
-      {/* Refreshing indicator while keeping existing data visible */}
       {loading && (
         <div className="absolute right-6 top-6 z-10 flex items-center gap-2 rounded-full border border-(--nc-border-color) bg-(--nc-surface) px-3 py-2 text-xs font-semibold text-(--nc-text-secondary) shadow-sm">
           <i className="fa-solid fa-circle-notch animate-spin text-(--nc-primary)" />
@@ -109,7 +106,6 @@ function Dashboard() {
         </div>
       )}
 
-      {/* Refresh error while preserving previously loaded data */}
       {error && (
         <div className="rounded-xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-500">
           <i className="fa-solid fa-circle-exclamation mr-2" />
