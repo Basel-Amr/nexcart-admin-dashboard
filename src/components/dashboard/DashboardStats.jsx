@@ -1,4 +1,4 @@
-import StatCard from "./statCard";
+import StatCard from "./StatCard";;
 
 function formatNumber(value) {
   return new Intl.NumberFormat("en-US", {
